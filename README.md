@@ -45,22 +45,20 @@
 
 ## 快速开始
 
-准备 **Node.js >=24.9 / npm、Python >=3.10**。真实训练与进程监管使用 Linux / Ascend；源码构建和流程体验无需加载模型。
+克隆后，在仓库根目录执行一条命令（需要 **Python >=3.10**）：
 
 ```bash
-# 克隆后，在仓库根目录安装固定版本 Harness
-bash scripts/install-harness.sh
-
-# 设置环境仅安装 PyYAML，不安装训练栈
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements-setup.txt
-.venv/bin/python scripts/init-workspace.py
-
-# 构建插件，不启动服务或训练
-python3 scripts/build-all.py
+python3 scripts/quickstart.py
 ```
 
-随后按 [安装与首次启动](docs/INSTALL.md) 初始化 Harness、注册插件并启动控制服务。PyTorch / torch-npu / CANN / veRL 需要按目标设备匹配；当前公开版 SFT 启动器通过了命令契约测试，尚未重新完成 NPU 实训。历史硬件验证不等于新环境安装保证。
+入口自动检测并补齐工作区私有 Node / npm、安装锁定的 Harness、创建设置环境、初始化配置、构建并注册插件，最后统一启动控制服务和 Web 界面。无需先手动启动 Harness，也无需分别开两个终端；按 Ctrl+C 统一停止。重复运行会复用依赖并保留已有配置。
+
+```bash
+python3 scripts/quickstart.py --check       # 只读检查，不安装、不启动
+python3 scripts/quickstart.py --setup-only  # 只准备环境，稍后再启动
+```
+
+初次打开终端提示的认证地址，进入左侧 **流程体验** 即可查看交互，无需模型和 NPU。需要真实对话时，在 Harness 设置中配置模型 API。真实训练还需匹配设备的 Torch / torch-npu / CANN / veRL 和本地权重；入口可复用已有训练环境并通过参数注册模型，见 [安装指南](docs/INSTALL.md)。当前公开版 SFT 启动器尚未重新完成 NPU 实训。
 
 **第一次使用，先只读检查：**
 

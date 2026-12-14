@@ -1,75 +1,80 @@
 # 安装与首次启动
 
-## 支持范围
+## 推荐：一条命令准备并启动
 
-- 推荐 Linux，Python >=3.10，Node.js >=24.9 和 npm；可选 tmux。
-- macOS 可做源码构建、浏览器流程体验和大部分单元测试；Linux `/proc` 进程监管和 Ascend 训练不在 macOS 验证。
-- 默认控制服务与 Harness 分别绑定 `127.0.0.1:3090` / `127.0.0.1:3080`。远程访问通过 SSH 转发，使用 Harness 首次启动生成的认证链接。
-- 控制服务仅依赖 Python 标准库。`configure-harness.py` 另需 PyYAML。真实训练需要独立 ML 环境。
-
-## 1. 安装、构建
-
-在仓库根目录执行：
+克隆仓库后，在仓库根目录执行：
 
 ```bash
-bash scripts/install-harness.sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements-setup.txt
-python3 scripts/build-all.py
-.venv/bin/python scripts/init-workspace.py
+python3 scripts/quickstart.py
 ```
 
-锁文件采用原部署的已验证 npm 依赖图，固定 Harness 及其传递依赖。项目为 npm 12 明确列出按版本批准的必要安装脚本，不全局放开脚本权限，见 [npm 安装脚本策略](https://docs.npmjs.com/cli/commands/npm-install-scripts/)。
+只需先准备 Python >=3.10（包含 venv / pip）和依赖下载网络。Linux / macOS 的 x64 / arm64 支持自动准备界面环境；真实昇腾训练及 Linux 进程监管需要对应设备和系统。
 
-`init-workspace.py` 生成权限为 0600 的 `configs/local.json`，已存在时拒绝覆盖。初次只看流程体验时不必拥有模型权重；真实训练预检会拒绝缺少模型的请求。
+| 步骤 | 入口自动完成的工作 |
+| --- | --- |
+| 运行时 | 优先复用合适的 Node；否则下载官方 Node 24 并核验 SHA-256，存入工作区；必要时安装私有 npm 12 |
+| 依赖 | 按提交的锁文件安装 Harness，遵守按版本批准的安装脚本策略；复用已完成的安装 |
+| 设置环境 | 创建 `.venv` 并安装设置依赖 PyYAML，训练环境单独使用 |
+| 本地配置 | 首次生成 `configs/local.json`；优先发现当前 Conda / venv 的训练解释器，已有配置保持原样 |
+| 界面与插件 | 无服务启动地初始化 Web profile，构建并注册训练工具、品牌和工作台 |
+| 服务 | 统一启动控制服务与 Web，按 Ctrl+C 停止本入口启动的服务 |
 
-## 2. 初始化 Harness 并注册插件
+打开终端显示的 Web 认证地址，进入左侧 **流程体验**。体验使用模拟数据，无需模型权重、不占用 NPU；模型 API 在 Harness 设置中配置后才能进行真实对话。
+
+下载和生成的内容保存在被忽略的 `.venv/`、`runtime/`、`harness-runtime/`、`harness-home/` 等目录中。不会全局替换 Node、安装驱动、覆盖 Torch 或自动下载模型。源码依赖锁定；私有 Node 从 [Node 官方发行目录](https://nodejs.org/dist/index.json) 选择最新 24 系列，私有 npm 固定为 12.2.3。
+
+## 复用环境与模型，减少手动配置
+
+可以一次传入已有解释器、学生和教师目录：
 
 ```bash
-bash scripts/start-harness.sh
+python3 scripts/quickstart.py \
+  --training-python .venv-training/bin/python \
+  --model-path assets/models/Qwen3-0.6B \
+  --teacher-path assets/models/Qwen3-4B
 ```
 
-等首次启动生成 `harness-home/profiles/web/cordis.patch.yml` 后，按 Ctrl+C 停止，再执行：
+这些参数只需首次注册或改路径时提供。路径应指向已存在的解释器或 Hugging Face 模型目录；模型目录必须包含 `config.json`，真实权重由预检进一步确认。仓库内模型自动写为相对路径。修改已有配置前，原文件自动备份至 `runtime/config-backups/`；本地配置和备份权限为 0600，不进入 Git。
+
+真实训练仍需独立 ML 环境：`requirements-training.example.txt` 是原部署参考版本，Torch / torch-npu / CANN 应按设备官方安装矩阵匹配。当前公开版 SFT 启动器通过了命令契约测试，尚未在全新 NPU 环境重新安装和实训。自动环境检查只检测包和路径存在，不代表训练兼容性验证通过。
+
+首次通过对话只读查询资源，再规划 1 步预算并做方法预检。OPD 教师必须是本地权重，token ID / 词表与学生兼容；API 对话教师不能替代逐 token 概率。流程体验中的 GSM8K 方案没有接入真实引擎。
+
+## 其他入口
 
 ```bash
-.venv/bin/python scripts/configure-harness.py
+python3 scripts/quickstart.py --check          # 只读检查，不安装、不启动
+python3 scripts/quickstart.py --check --json   # 机器可读检查
+python3 scripts/quickstart.py --setup-only     # 只初始化，不启动
+python3 scripts/quickstart.py --no-download    # 已准备好依赖时使用；缺失则提示退出
+python3 scripts/quickstart.py --port 3081      # 调整 Web 端口；控制端口固定 3090
 ```
 
-该脚本只修改当前工作区内的插件配置，不写 API 密钥或模型路由。Harness 要求的绝对模块路径由脚本在运行目录本地生成；仓库可以整体移动，移动后重新运行配置脚本。
+默认两项服务仅绑定本机 `127.0.0.1:3090` / `127.0.0.1:3080`。端口已占用时会退出，不自动停止已有进程。服务停止会影响它监管的活动任务，请在任务结束后维护。
 
-## 3. 启动
-
-两个终端分别运行：
-
-```bash
-python3 scripts/control.py serve
-```
-
-```bash
-bash scripts/start-harness.sh
-```
-
-Linux 上若安装 tmux，可改用 `python3 scripts/services.py start`；`status` 查看状态，`stop` 停止本工作区服务。停止控制服务会影响它监管的活动任务，请在任务结束后维护。
-
-远程示例（替换 `user@host`）：
+远程使用时，在本地建立 SSH 转发（替换 `user@host`）：
 
 ```bash
 ssh -L 13080:127.0.0.1:3080 user@host
 ```
 
-浏览器打开本地 13080 端口并使用 Harness 提供的认证信息。不要把带登录 token 的 URL 放入公开 Issue、截图或 README。模型 API 由 Harness 自己的设置和凭据存储配置，不嵌入源码。
+浏览器使用本地 13080 端口及 Harness 提供的认证信息。凭据由 Harness 的本地设置管理；不要将带 token 的地址放入公开截图或 Issue。
 
-## 4. 真实训练环境
+## 已有部署与开发者
 
-把独立环境的解释器写入 `configs/local.json` 的 `training_python`，并注册本地学生、教师和 JSONL。推荐在仓库内用相对路径引用；也可引用既有外部环境，但不修改外部训练仓库。
+原有分步脚本继续可用。已初始化的工作区可分别运行：
 
-`requirements-training.example.txt` 只是原部署参考版本：Torch / torch-npu / CANN 需按设备的官方安装矩阵安装，veRL 的配置接口也需匹配。本发布版没有在一个全新 NPU 环境重新安装和实训，不能保证把这些行直接 pip install 就能运行。
+```bash
+python3 scripts/control.py serve
+bash scripts/start-harness.sh
+```
 
-首次先使用只读资源工具和 1 步预算的规划请求。SFT、RL / GRPO、OPD 的参数和数据格式见对应文档；OPD 的教师必须是本地权重且 token ID / 词表与学生兼容。API 对话教师不能替代逐 token 概率。演示中的 GSM8K 方案没有接入真实引擎，不能直接把合成算术任务改名当作 GSM8K。
+Linux 上安装 tmux 后，也可用 `python3 scripts/services.py start`，以及 `status` / `stop` 管理。首次配置推荐使用新入口，不再需要“启动一次 → 停止 → 手动注册插件”。工作区移动后，重新运行入口会更新插件本地路径。
 
 ## 常见问题
 
-- 找不到插件：先完成 Harness 首次启动，再运行配置脚本，最后重启 Harness。
-- 缺少 logo 或服务器图：运行 `python3 scripts/build-all.py`；构建源素材都在仓库内。
-- 依赖缺失：`npm ci` 失败时检查 Node 版本、registry 访问和平台；不要删除锁文件来掩盖不兼容。
-- NPU 预检拒绝：检查设备是否空闲、解释器和权重路径、磁盘与进程预算。不要绕过工具直接抢占设备。
+- 依赖下载失败：修正网络或镜像设置后重跑；已完成的步骤会复用。不要删除锁文件掩盖不兼容。
+- Python 无法创建 venv：先安装操作系统对应的 Python venv / pip 组件，再重跑。
+- 找不到插件或素材：重跑 `python3 scripts/quickstart.py --setup-only`，再启动服务。
+- 端口占用：确认当前工作区是否已启动；不要误停其他任务。
+- NPU 预检拒绝：检查设备空闲状态、解释器、权重、磁盘和进程预算，不绕过预检抢占设备。

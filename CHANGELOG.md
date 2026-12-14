@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Added one-command workspace setup and foreground startup with private Node / npm, locked Harness installation, automatic Web profile and plugin registration.
+- Added read-only environment diagnostics, interpreter/model registration, configuration preservation and local backups; existing manual scripts remain available.
+- Setup does not install the training stack, download models or start training.
+
 ## 0.9.0-rc.1 — 2026-12-14
 
 First public release candidate of the existing AI4AI workspace.

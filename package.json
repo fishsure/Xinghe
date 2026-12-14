@@ -7,14 +7,16 @@
     "node": ">=24.9.0"
   },
   "scripts": {
-    "setup": "bash scripts/install-harness.sh",
+    "setup": "python3 scripts/quickstart.py --setup-only",
     "harness": "bash scripts/start-harness.sh",
     "control": "python3 scripts/control.py serve",
     "test": "python3 -m unittest discover -s tests -v",
     "build": "python3 scripts/build-branding.py && python3 scripts/build-workbench.py",
     "test:frontend": "node tests/test_agent_activity.cjs && node tests/test_demo.cjs && node tests/test_training_plugin.mjs",
     "check:release": "python3 scripts/release.py check",
-    "release:source": "python3 scripts/release.py build"
+    "release:source": "python3 scripts/release.py build",
+    "start": "python3 scripts/quickstart.py",
+    "doctor": "python3 scripts/quickstart.py --check"
   },
   "dependencies": {
     "@deepseek-ai/dsh": "0.2.2-rc.1"

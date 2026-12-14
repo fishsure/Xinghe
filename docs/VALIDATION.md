@@ -1,5 +1,13 @@
 # Release validation
 
+## One-command onboarding — 2026-12-14
+
+- A local macOS arm64 setup downloaded and checksum-verified private Node, installed private npm 12 and the locked Harness dependencies, prepared PyYAML, initialized the Web profile without starting a service, and built/registered all three plugins.
+- Repeating setup with `--no-download --setup-only` reused installed dependencies and preserved the existing local configuration.
+- The foreground entry started both services; unauthenticated requests to ports 3090 and 3080 returned HTTP 401. Sending SIGINT to the entry stopped its children and released both ports. This checks service lifecycle, not browser interaction or training.
+- 85 Python tests passed with 3 platform/Torch skips, including 12 onboarding tests for configuration preservation/backups, rejected paths, archive traversal, read-only diagnostics, profile initialization, locked-install reuse, occupied ports and owned-child cleanup. Frontend activity/demo and native training tool schema tests passed; release audit and source packaging passed.
+- No model download, driver installation or NPU training was performed. Linux automatic setup remains unverified on real hardware.
+
 ## Public release candidate — 0.9.0-rc.1 (2026-12-14)
 
 The public source was extracted from the deployed workspace without runtime
