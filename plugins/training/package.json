@@ -1,0 +1,9 @@
+{
+  "name": "@ai4ai/harness-training",
+  "version": "0.9.0-rc.1",
+  "private": true,
+  "type": "module",
+  "main": "index.mjs",
+  "description": "Training tools backed by the AI4AI control service",
+  "license": "Apache-2.0"
+}

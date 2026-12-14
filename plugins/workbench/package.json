@@ -1,0 +1,54 @@
+{
+  "name": "@ai4ai/harness-workbench",
+  "version": "0.9.0-rc.1",
+  "private": true,
+  "type": "module",
+  "main": "index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./assets/*": "./lib/assets/*"
+  },
+  "files": [
+    "index.mjs",
+    "lib",
+    "client.template.js",
+    "style.css",
+    "sidebar.js",
+    "sidebar.css",
+    "campaign.js",
+    "campaign.css",
+    "merging.js",
+    "editing.js",
+    "cases.js",
+    "cases.css",
+    "catalog.js",
+    "catalog.css",
+    "literature.js",
+    "literature.css",
+    "lucide.js",
+    "lucide-artwork.json",
+    "LUCIDE-LICENSE",
+    "hardware.css",
+    "assets",
+    "demo.js",
+    "demo.css"
+  ],
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-api-session-controller"
+      ]
+    }
+  },
+  "license": "Apache-2.0"
+}

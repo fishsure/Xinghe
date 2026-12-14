@@ -1,0 +1,9 @@
+AI4AI
+Copyright 2026 AI4AI contributors
+
+Project-authored source code is licensed under the Apache License, Version 2.0.
+Third-party artwork and skill guidance retain their own attribution and license
+notices. See THIRD_PARTY_NOTICES.md and ASSET_NOTICE.md.
+
+DeepSeek Harness, veRL, Torch, Transformers and torch-npu are external
+requirements, not vendored components or endorsements of this project.

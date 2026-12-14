@@ -1,0 +1,93 @@
+.ai4ai-catalog {
+  box-sizing: border-box;
+  height: 100%;
+  overflow: auto;
+  padding: clamp(16px, 4vw, 36px);
+  color: var(--dsw-alias-label-primary, CanvasText);
+  background: var(--dsw-alias-bg-base, Canvas);
+}
+.ai4ai-catalog-content { max-width: 760px; margin: 0 auto; }
+.ai4ai-catalog-header { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin-bottom: 24px; }
+.ai4ai-catalog h1, .ai4ai-catalog h2 { margin: 0; font-weight: 500; }
+.ai4ai-catalog h1 { font-size: 24px; }
+.ai4ai-catalog h2 { font-size: 14px; margin-bottom: 8px; }
+.ai4ai-catalog section + section { margin-top: 24px; }
+.ai4ai-catalog ul { padding: 0; margin: 0; list-style: none; border: 1px solid var(--dsw-alias-border-l3); border-radius: 12px; overflow: hidden; }
+.ai4ai-catalog li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; overflow-wrap: anywhere; }
+.ai4ai-catalog li + li { border-top: 1px solid var(--dsw-alias-border-l3); }
+.ai4ai-catalog li strong { font-size: 14px; font-weight: 500; }
+.ai4ai-catalog li p { margin: 3px 0 0; font-size: 13px; color: var(--dsw-alias-label-secondary, GrayText); }
+.ai4ai-catalog input, .ai4ai-catalog button { box-sizing: border-box; color: inherit; font: inherit; background: transparent; border: 1px solid var(--dsw-alias-border-l3); border-radius: 8px; padding: 7px 10px; }
+.ai4ai-catalog input { width: min(100%, 220px); margin-inline-start: auto; }
+.ai4ai-catalog button { flex-shrink: 0; cursor: pointer; }
+.ai4ai-catalog button:hover { background: var(--dsw-alias-interactive-bg-hover); }
+.ai4ai-catalog-feedback { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+
+/* Match the Installed tab's card geometry within the native plugins tab column. */
+.ai4ai-engine-tab { min-width: 0; color: var(--dsw-alias-label-primary); }
+.ai4ai-engine-rows { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.ai4ai-engine-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  margin: 0 -8px;
+  padding: 8px;
+  border-radius: var(--dsw-radius-xl);
+}
+.ai4ai-engine-row[data-action]:active { background: var(--dsw-alias-interactive-bg-active); }
+@media (hover: hover) {
+  .ai4ai-engine-row[data-action]:hover { background: var(--dsw-alias-interactive-bg-hover); }
+}
+.ai4ai-engine-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 0.5px solid var(--dsw-alias-border-l3);
+  border-radius: var(--dsw-radius-lg);
+  color: var(--dsw-alias-label-secondary);
+}
+.ai4ai-engine-main { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; }
+.ai4ai-engine-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.ai4ai-engine-heading h3,
+.ai4ai-engine-open { margin: 0; color: inherit; font: inherit; font-size: 14px; line-height: 20px; font-weight: 500; }
+.ai4ai-engine-open { border: 0; padding: 0; background: transparent; text-align: start; cursor: pointer; }
+.ai4ai-engine-open::after { content: ''; position: absolute; inset: 0; border-radius: var(--dsw-radius-xl); }
+.ai4ai-engine-open:focus-visible { outline: none; }
+.ai4ai-engine-open:focus-visible::after {
+  outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+  outline-offset: 2px;
+}
+.ai4ai-engine-main p { margin: 0; font-size: 13px; line-height: 18px; color: var(--dsw-alias-label-tertiary); overflow-wrap: anywhere; }
+.ai4ai-engine-status {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-label-secondary);
+  white-space: nowrap;
+  font-size: 10px;
+  line-height: 1;
+}
+.ai4ai-engine-chevron { flex: none; color: var(--dsw-alias-label-secondary); }
+.ai4ai-engine-workbench {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+  margin-top: 8px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.ai4ai-engine-workbench:hover { color: var(--dsw-alias-label-primary); }

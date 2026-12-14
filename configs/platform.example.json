@@ -1,0 +1,29 @@
+{
+  "training_python": "python3",
+  "backend": "ascend",
+  "max_steps": 100,
+  "max_runtime_seconds": 1800,
+  "min_free_disk_gb": 20,
+  "models": {
+    "qwen3-0.6b": {
+      "path": "assets/models/Qwen3-0.6B",
+      "description": "Small model for integration checks"
+    }
+  },
+  "datasets": {
+    "math-demo": {
+      "path": "data/examples/math.jsonl",
+      "description": "Tiny arithmetic dataset for plumbing tests; not a capability benchmark"
+    },
+    "math-onpolicy-demo": {
+      "path": "data/examples/math-onpolicy.jsonl",
+      "description": "Integer-verifiable arithmetic prompts for GRPO and OPD integration"
+    }
+  },
+  "teachers": {
+    "qwen3-4b": {
+      "path": "assets/models/Qwen3-4B",
+      "description": "Local frozen OPD teacher; matching tokenizer required"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{"messages":[{"role":"user","content":"What is 14 + 27?"},{"role":"assistant","content":"14 + 27 = 41."}]}
+{"messages":[{"role":"user","content":"What is 8 times 7?"},{"role":"assistant","content":"8 × 7 = 56."}]}
+{"messages":[{"role":"user","content":"Solve x + 12 = 35."},{"role":"assistant","content":"Subtract 12 from each side: x = 35 - 12 = 23."}]}
+{"messages":[{"role":"user","content":"What is the mean of 3, 5 and 10?"},{"role":"assistant","content":"The mean is (3 + 5 + 10) / 3 = 6."}]}
+{"messages":[{"role":"user","content":"What is the derivative of x squared?"},{"role":"assistant","content":"By the power rule, the derivative of x² is 2x."}]}
+{"messages":[{"role":"user","content":"Solve 3x = 24."},{"role":"assistant","content":"Divide both sides by 3 to obtain x = 8."}]}
+{"messages":[{"role":"user","content":"A rectangle is 5 cm by 9 cm. What is its area?"},{"role":"assistant","content":"The area is 5 × 9 = 45 square centimetres."}]}
+{"messages":[{"role":"user","content":"What is one quarter of 60?"},{"role":"assistant","content":"One quarter of 60 is 60 / 4 = 15."}]}

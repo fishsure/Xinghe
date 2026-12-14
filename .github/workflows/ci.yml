@@ -1,0 +1,33 @@
+name: source-checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10', '3.12', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Backend tests (no models or training)
+        run: python3 -m unittest discover -s tests -v
+      - name: Frontend tests
+        run: |
+          node tests/test_agent_activity.cjs
+          node tests/test_demo.cjs
+      - name: Build clients
+        run: |
+          python3 scripts/build-all.py
+          node --check plugins/branding/lib/client.js
+          node --check plugins/workbench/lib/client.js
+      - name: Audit and package public source
+        run: |
+          python3 scripts/release.py check
+          python3 scripts/release.py build
