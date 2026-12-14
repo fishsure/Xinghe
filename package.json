@@ -19,7 +19,7 @@
     "doctor": "python3 scripts/quickstart.py --check"
   },
   "dependencies": {
-    "@deepseek-ai/dsh": "0.2.2-rc.1"
+    "@deepseek-ai/dsh": "0.2.2-rc.5"
   },
   "license": "Apache-2.0",
   "allowScripts": {
