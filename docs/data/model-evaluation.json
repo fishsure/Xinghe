@@ -1,0 +1,310 @@
+{
+  "model_weight_sha256": {
+    "model-ties-00001.safetensors": "d99e48419ccd1d41c55fc2b97e0e77be39f6487b98b6da8cdc5953a556da3623",
+    "model-ties-00002.safetensors": "2b5bb5c7467bffbba05c41348fd57933113ddeb8aa4cf76876735fd24f976365",
+    "model-ties-00003.safetensors": "1aa3b8b4917851846d53da07c6acce903a65306000e70bd96e00ab241ca3aa1b",
+    "model-ties-00004.safetensors": "6cd5fca8e058908c996c739e58616fc8de9195be3fd41ec2d1e65308d704f8c6",
+    "model-ties-00005.safetensors": "7741f0f0624591dbe389123acae743c7b57d23be20a3d1738e2ca711e5a3734e"
+  },
+  "protocol": {
+    "ScienceWorld": {
+      "split": "test",
+      "count": 1819,
+      "simplifications": "easy",
+      "max_steps": 40,
+      "max_action_tokens": 64,
+      "max_context_tokens": 16384,
+      "temperature": 0,
+      "harness": "grammar-state-v2-native-chat-eval-v1"
+    },
+    "SciKnowEval": {
+      "split": "L3 holdout",
+      "count": 405,
+      "num_rollouts": 1,
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "max_output_tokens": 8192,
+      "max_context_tokens": 16384,
+      "thinking": false,
+      "scoring": "frozen strict answer extraction; missing A-D answers count as incorrect"
+    }
+  },
+  "notes": [
+    "API-evaluated models and Qwen3.5-4B scores are team-reported comparison values. The detailed archived-run protocol applies only to Xinghe, Spark, and MiniCPM; source-specific settings for the additional rows are not asserted to be identical.",
+    "Xinghe uses the archived canonical Qwen-prefix ScienceWorld harness; peers use official native chat templates with the same core task interaction and termination logic.",
+    "Strict A-D extraction is part of the SciKnowEval score; invalid or missing answers count as incorrect.",
+    "Single-run results. No confidence intervals or statistical significance claims.",
+    "The 405-question SciKnowEval L3 holdout is not the entire SciKnowEval benchmark.",
+    "DeepSeek is open-source and evaluated via API. Model openness and evaluation access mode are separate attributes.",
+    "Gemma and Phi ScienceWorld results were updated to measured team-reported scores (2.53% and 1.74%). Per-run episode counts and decoding metadata were not supplied; no successful-episode counts are inferred."
+  ],
+  "models": [
+    {
+      "name": "deepseek-v4.1-flash",
+      "category": "Open-source · evaluated via API",
+      "source": "team_reported",
+      "source_note": "Comparison scores supplied by the Xinghe team. Detailed per-model decoding and question-count metadata are not included in this snapshot.",
+      "repo": null,
+      "scienceworld": {
+        "count": 1819,
+        "success_rate": 0.45630000000000004,
+        "reported_percent": 45.63
+      },
+      "sciknoweval": {
+        "count": null,
+        "accuracy": 0.6905,
+        "reported_percent": 69.05
+      },
+      "openness": "open-source",
+      "evaluation_access": "API",
+      "display_name": "DeepSeek-V4.1-Flash"
+    },
+    {
+      "name": "gpt-6.1-sol",
+      "category": "Proprietary · evaluated via API",
+      "source": "team_reported",
+      "source_note": "Comparison scores supplied by the Xinghe team. Detailed per-model decoding and question-count metadata are not included in this snapshot.",
+      "repo": null,
+      "scienceworld": {
+        "count": 1819,
+        "success_rate": 0.5661999999999999,
+        "reported_percent": 56.62
+      },
+      "sciknoweval": {
+        "count": null,
+        "accuracy": 0.7728,
+        "reported_percent": 77.28
+      },
+      "openness": "proprietary",
+      "evaluation_access": "API",
+      "display_name": "GPT-6.1-Sol"
+    },
+    {
+      "name": "claude-opus-5-5",
+      "category": "Proprietary · evaluated via API",
+      "source": "team_reported",
+      "source_note": "Comparison scores supplied by the Xinghe team. Detailed per-model decoding and question-count metadata are not included in this snapshot.",
+      "repo": null,
+      "scienceworld": {
+        "count": 1819,
+        "success_rate": 0.6212,
+        "reported_percent": 62.12
+      },
+      "sciknoweval": {
+        "count": null,
+        "accuracy": 0.8198000000000001,
+        "reported_percent": 81.98
+      },
+      "openness": "proprietary",
+      "evaluation_access": "API",
+      "display_name": "Claude-Opus-5-5"
+    },
+    {
+      "name": "Qwen3.5-4B",
+      "category": "Open-weight baseline",
+      "source": "team_reported",
+      "source_note": "Comparison scores supplied by the Xinghe team. Detailed per-model decoding and question-count metadata are not included in this snapshot.",
+      "repo": "Qwen/Qwen3.5-4B",
+      "scienceworld": {
+        "count": 1819,
+        "success_rate": 0.2133,
+        "reported_percent": 21.33
+      },
+      "sciknoweval": {
+        "count": null,
+        "accuracy": 0.5583,
+        "reported_percent": 55.83
+      },
+      "display_name": "Qwen3.5-4B"
+    },
+    {
+      "name": "Spark-X2.6-4B",
+      "repo": "XHToken/Spark-X2.6-4B",
+      "revision": "3460bfa88f2098db7c802d3c6b367950e81bd664",
+      "scienceworld": {
+        "count": 1819,
+        "successes": 362,
+        "success_rate": 0.19901044529961517,
+        "mean_score_raw": -38.21825178669599,
+        "harness": "grammar-state-v2-native-chat-eval-v1"
+      },
+      "sciknoweval": {
+        "count": 405,
+        "correct": 209,
+        "accuracy": 0.5160493827160494,
+        "format_failures": 94,
+        "subjects": {
+          "sciknoweval_l3_mcq_holdout/Biology": 0.2,
+          "sciknoweval_l3_mcq_holdout/Chemistry": 0.47368421052631576,
+          "sciknoweval_l3_mcq_holdout/Material": 0.6404494382022472,
+          "sciknoweval_l3_mcq_holdout/Physics": 0.6103896103896104
+        }
+      },
+      "category": "Open-weight baseline",
+      "source": "archived_complete_run",
+      "display_name": "Spark-X2.6-4B"
+    },
+    {
+      "name": "MiniCPM3-4B",
+      "repo": "openbmb/MiniCPM3-4B",
+      "revision": "d6b14ddaefdb11c624dd75c3c779549bc90b08cb",
+      "scienceworld": {
+        "count": 1819,
+        "successes": 66,
+        "success_rate": 0.03628367234744365,
+        "mean_score_raw": -6.680593732820231,
+        "harness": "grammar-state-v2-native-chat-eval-v1"
+      },
+      "sciknoweval": {
+        "count": 405,
+        "correct": 102,
+        "accuracy": 0.2518518518518518,
+        "format_failures": 192,
+        "subjects": {
+          "sciknoweval_l3_mcq_holdout/Biology": 0.2,
+          "sciknoweval_l3_mcq_holdout/Chemistry": 0.22488038277511962,
+          "sciknoweval_l3_mcq_holdout/Material": 0.29213483146067415,
+          "sciknoweval_l3_mcq_holdout/Physics": 0.2987012987012987
+        }
+      },
+      "category": "Open-weight baseline",
+      "source": "archived_complete_run",
+      "display_name": "MiniCPM3-4B"
+    },
+    {
+      "name": "Gemma-3-4B-it",
+      "display_name": "Gemma-3-4B-it",
+      "category": "Open-weight baseline",
+      "source": "team_reported",
+      "source_note": "Measured scores supplied by the team; detailed per-run episode counts, decoding and harness settings were not included.",
+      "scienceworld": {
+        "count": null,
+        "success_rate": 0.0253,
+        "reported_percent": 2.53,
+        "status": "measured_team_reported",
+        "internal_validation": {
+          "split": "internal validation",
+          "count": 100,
+          "successes": 2,
+          "success_rate": 0.02
+        }
+      },
+      "sciknoweval": {
+        "count": 405,
+        "correct": 128,
+        "accuracy": 0.3160493827160494
+      },
+      "gpqa_diamond": {
+        "count": 198,
+        "correct": 65,
+        "accuracy": 0.3282828282828283
+      }
+    },
+    {
+      "name": "Phi-4-mini-instruct",
+      "display_name": "Phi-4-mini-instruct",
+      "category": "Open-weight baseline",
+      "source": "team_reported",
+      "source_note": "Measured scores supplied by the team; detailed per-run episode counts, decoding and harness settings were not included.",
+      "scienceworld": {
+        "count": null,
+        "success_rate": 0.0174,
+        "reported_percent": 1.74,
+        "status": "measured_team_reported",
+        "internal_validation": {
+          "split": "internal validation",
+          "count": 100,
+          "successes": 0,
+          "success_rate": 0.0
+        }
+      },
+      "sciknoweval": {
+        "count": 405,
+        "correct": 142,
+        "accuracy": 0.3506172839506173
+      },
+      "gpqa_diamond": {
+        "count": 198,
+        "correct": 30,
+        "accuracy": 0.15151515151515152
+      }
+    },
+    {
+      "name": "Xinghe-X1-4B",
+      "repo": "USTC-AGI/Xinghe-X1-4B",
+      "revision": "1e311e048045d0dc7e6fbb12ac332f47bdf5ea33",
+      "scienceworld": {
+        "count": 1819,
+        "successes": 1306,
+        "success_rate": 0.7179769103903244,
+        "mean_score_raw": 58.12754260582738,
+        "harness": "grammar-state-v2-canonical-prefix-eval-v1"
+      },
+      "sciknoweval": {
+        "count": 405,
+        "correct": 305,
+        "accuracy": 0.7530864197530864,
+        "format_failures": 0,
+        "subjects": {
+          "sciknoweval_l3_mcq_holdout/Biology": 0.4666666666666667,
+          "sciknoweval_l3_mcq_holdout/Chemistry": 0.7655502392344498,
+          "sciknoweval_l3_mcq_holdout/Material": 0.7191011235955056,
+          "sciknoweval_l3_mcq_holdout/Physics": 0.8701298701298701
+        }
+      },
+      "category": "Our model",
+      "source": "archived_complete_run",
+      "display_name": "Xinghe-X1-4B"
+    }
+  ],
+  "development_ablation": {
+    "ske_questions": 404,
+    "ske_samples_per_question": 16,
+    "world_episodes": 1796,
+    "world_simplifications": "easy",
+    "checkpoints": [
+      {
+        "name": "Shared base",
+        "ske_accuracy_percent": 55.83,
+        "world_success_percent": 23.05
+      },
+      {
+        "name": "Knowledge specialist",
+        "ske_accuracy_percent": 72.73,
+        "world_success_percent": 17.15
+      },
+      {
+        "name": "Interaction specialist",
+        "ske_accuracy_percent": 54.44,
+        "world_success_percent": 79.12
+      },
+      {
+        "name": "Linear 50/50 specialist merge",
+        "ske_accuracy_percent": 69.23,
+        "world_success_percent": 74.22
+      },
+      {
+        "name": "First TIES merge",
+        "ske_accuracy_percent": 72.4,
+        "world_success_percent": 77.56
+      },
+      {
+        "name": "Mixed GRPO step 509",
+        "ske_accuracy_percent": 69.07,
+        "world_success_percent": 75.72
+      },
+      {
+        "name": "Second TIES merge",
+        "ske_accuracy_percent": 73.21,
+        "world_success_percent": 77.78
+      }
+    ]
+  },
+  "last_updated": "2026-12-04",
+  "last_verified_archived_runs": "2026-12-04",
+  "protocol_applies_to": [
+    "Xinghe-X1-4B",
+    "Spark-X2.6-4B",
+    "MiniCPM3-4B"
+  ]
+}

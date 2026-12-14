@@ -1,0 +1,333 @@
+{
+  "description": "Archived training-stage checkpoint comparisons; separate from final headline evaluation.",
+  "efficiency": {
+    "created_utc": "2026-10-16T02:42:20.569332+00:00",
+    "length_definition": "Stored response text retokenized with original Qwen tokenizer, add_special_tokens=False; excludes unrecorded EOS/engine-only tokens; not raw engine generation counts",
+    "tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "profiles": {
+      "base": {
+        "source": "eval/runs/qwen35-4b-sciknoweval-paper-baseline-20260921-8npu",
+        "accuracy": 0.5572530864197531,
+        "majority_vote_accuracy": 0.6320987654320988,
+        "format_failure_rate": 0.12407407407407407,
+        "text_tokens_mean": 2858.8449074074074,
+        "text_tokens_median": 1320.0,
+        "text_tokens_p95": 8192,
+        "total_text_tokens": 18525315,
+        "samples_sha256": "f6a6ee3aba895df5e90338a9fd63657e1c2cc8577dab78159c280771eb08b3a0"
+      },
+      "grpo303": {
+        "source": "eval/runs/grpo-step303-sciknoweval-paper-8npu-20260928",
+        "accuracy": 0.7234567901234568,
+        "majority_vote_accuracy": 0.7506172839506173,
+        "format_failure_rate": 0.006327160493827161,
+        "text_tokens_mean": 8191.801080246913,
+        "text_tokens_median": 8192.0,
+        "text_tokens_p95": 8192,
+        "total_text_tokens": 53082871,
+        "samples_sha256": "b4cde0e51cf60a58ad204c92f1c0f85303337dad3108d005bf46a60b6e3bfcf1"
+      },
+      "eff100": {
+        "source": "eval/runs/eff-ramp200-step100-sciknoweval-paper-8npu-20261008",
+        "accuracy": 0.7177469135802469,
+        "majority_vote_accuracy": 0.762962962962963,
+        "format_failure_rate": 0.014197530864197531,
+        "text_tokens_mean": 3158.583950617284,
+        "text_tokens_median": 2995.5,
+        "text_tokens_p95": 6753,
+        "total_text_tokens": 20467624,
+        "samples_sha256": "a9ad7bf703b7bd35fbd9f4dab17c66ef18e7d51a396423f436f2b4729464143a"
+      },
+      "eff200": {
+        "source": "eval/runs/eff-ramp200-step200-sciknoweval-paper-8npu-20261008",
+        "accuracy": 0.7097222222222223,
+        "majority_vote_accuracy": 0.7382716049382716,
+        "format_failure_rate": 0.021604938271604937,
+        "text_tokens_mean": 3236.328240740741,
+        "text_tokens_median": 3193.0,
+        "text_tokens_p95": 6482,
+        "total_text_tokens": 20971407,
+        "samples_sha256": "55747d676563c4dd265a10fe6604ae084b55e2177c5b9f3921ec0a6f87c8ddf6"
+      }
+    },
+    "eff100_vs_grpo303_accuracy": {
+      "delta_percentage_points": -0.5709876543209876,
+      "paired_bootstrap_95ci_pp": [
+        -2.5462962962962963,
+        1.4969135802469136
+      ],
+      "improved_examples": 70,
+      "worsened_examples": 89,
+      "unchanged_examples": 246,
+      "interpretation": "inconclusive",
+      "ci_scope": "paired resampling of these questions/variations, not independent training seeds; task-cluster correlation not modeled"
+    },
+    "eff100_vs_grpo303_text_tokens_reduction": 0.6144213073931137,
+    "protocol": {
+      "questions": 405,
+      "samples_per_question": 16,
+      "total_generations": 6480,
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "max_tokens": 8192,
+      "max_model_len": 16384,
+      "thinking": false,
+      "dataset_sha256": "e548968a599df2c14710800df8a7369a564171c8f208bc45ec71e01e9ffa8adb"
+    }
+  },
+  "fusion": {
+    "development_only": true,
+    "ske_questions": 404,
+    "ske_samples_per_question": 16,
+    "world_episodes": 1796,
+    "linear_ratio_order": "Reasoning:Agentic",
+    "rows": [
+      {
+        "id": "base",
+        "label": "Qwen3.5-4B",
+        "ske_accuracy": 0.5583230198019802,
+        "world_success": 0.23051224944320714,
+        "world_raw_score": 6.909799554565701,
+        "ske_text_tokens_mean": 2949.797957920792,
+        "sources": [
+          "eval/runs/fusion-ratio-dev-20261018-base-sciknoweval-validation",
+          "eval/runs/fusion-linear050-20261016-base-on-scienceworld-dev"
+        ],
+        "samples_sha256": "b906fa79f64886d439b9d2af03da5e419345b987ff11e722d627fcd1894bcb86"
+      },
+      {
+        "id": "ske100",
+        "label": "Reasoning Expert",
+        "ske_accuracy": 0.7272586633663366,
+        "world_success": 0.1714922048997773,
+        "world_raw_score": 4.533407572383074,
+        "ske_text_tokens_mean": 3123.0799814356437,
+        "sources": [
+          "eval/runs/fusion-ratio-dev-20261018-ske100-sciknoweval-validation",
+          "eval/runs/fusion-linear050-20261016-ske100-on-scienceworld-dev"
+        ],
+        "samples_sha256": "2c0dec66553877aa166c2034570ac89425888b07cacb2c2787a50a489777bb99"
+      },
+      {
+        "id": "sw425",
+        "label": "Agentic Expert",
+        "ske_accuracy": 0.5443997524752475,
+        "world_success": 0.7912026726057907,
+        "world_raw_score": 67.40645879732739,
+        "ske_text_tokens_mean": 2923.262530940594,
+        "sources": [
+          "eval/runs/fusion-ratio-dev-20261018-sw425-sciknoweval-validation",
+          "eval/runs/fusion-linear050-20261016-sw425-on-scienceworld-dev"
+        ],
+        "samples_sha256": "035e23ca4b6a9c11895308d8f063c5f1bac5f6d064436d970abfb961e97f9847"
+      },
+      {
+        "id": "merge025",
+        "label": "Linear Expert Fusion (α = 0.25)",
+        "ske_accuracy": 0.6141707920792079,
+        "world_success": 0.7839643652561247,
+        "world_raw_score": 67.3207126948775,
+        "ske_text_tokens_mean": 3211.04161509901,
+        "sources": [
+          "eval/runs/fusion-ratio-dev-20261018-merge025-sciknoweval-validation",
+          "eval/runs/fusion-ratio-dev-20261018-merge025-scienceworld-dev"
+        ],
+        "samples_sha256": "0b7c1565f9b6839050898583c94392787839f7f746761310ac17262ec7f9e721",
+        "reasoning_expert_weight": 0.25
+      },
+      {
+        "id": "merge050",
+        "label": "Linear Expert Fusion",
+        "ske_accuracy": 0.6922957920792079,
+        "world_success": 0.7422048997772829,
+        "world_raw_score": 59.67538975501114,
+        "ske_text_tokens_mean": 3227.767172029703,
+        "sources": [
+          "eval/runs/fusion-ratio-dev-20261018-merge050-sciknoweval-validation",
+          "eval/runs/fusion-linear050-20261016-merge050-on-scienceworld-dev"
+        ],
+        "samples_sha256": "686c980cbb4a824b9fe8789cf7e5bcdc0371e4b9384990030beb1832eda36d21",
+        "reasoning_expert_weight": 0.5
+      },
+      {
+        "id": "merge075",
+        "label": "Linear Expert Fusion (α = 0.75)",
+        "ske_accuracy": 0.724319306930693,
+        "world_success": 0.4916481069042316,
+        "world_raw_score": 23.767260579064587,
+        "ske_text_tokens_mean": 3088.963025990099,
+        "sources": [
+          "eval/runs/fusion-ratio-dev-20261018-merge075-sciknoweval-validation",
+          "eval/runs/fusion-ratio-dev-20261018-merge075-scienceworld-dev"
+        ],
+        "samples_sha256": "5ea9c348fe0a20bba48b400fab4ceaf3e6cddb5ffc0e30f1f0d4fd3bb886b22e",
+        "reasoning_expert_weight": 0.75
+      },
+      {
+        "id": "opd-fusion-baseinit-step50-dev-20261022",
+        "label": "Multi-Teacher OPD (Base Init.)",
+        "ske_accuracy": 0.5473391089108911,
+        "world_success": 0.5818485523385301,
+        "world_raw_score": 35.886971046770604,
+        "ske_text_tokens_mean": 3378.694152227723,
+        "sources": [
+          "eval/runs/opd-fusion-baseinit-step50-dev-20261022/comparison.json"
+        ],
+        "ske_data_sha256": {
+          "sciknoweval_l3_mcq_validation": "cbefe5c40eb9dd6968f70bd5bc9503a53ba2513cbc91acded09423e1a3738a44"
+        },
+        "ske_sample_ids_sha256": "e247dfe0c1047a8aff9b13ab19e59d50916da4e26e4d9a59c99cf2c8442f5223",
+        "training": {
+          "method": "multi-teacher on-policy distillation",
+          "student_initialization": "Qwen3.5-4B",
+          "updates": 50,
+          "teacher_routing": "Frozen Reasoning and Agentic experts, routed by domain, not logit averaged.",
+          "objective": "Sampled reverse-KL k1 policy-gradient; task rewards used for monitoring only.",
+          "independent_run": true
+        }
+      },
+      {
+        "id": "opd-fusion-step50-dev-20261020",
+        "label": "Multi-Teacher OPD (Fusion Init.)",
+        "ske_accuracy": 0.7006497524752475,
+        "world_success": 0.7751,
+        "world_raw_score": 66.12249443207126,
+        "ske_text_tokens_mean": 3158.6409344059407,
+        "sources": [
+          "eval/runs/opd-fusion-step50-dev-20261020/comparison.json"
+        ],
+        "ske_data_sha256": {
+          "sciknoweval_l3_mcq_validation": "cbefe5c40eb9dd6968f70bd5bc9503a53ba2513cbc91acded09423e1a3738a44"
+        },
+        "ske_sample_ids_sha256": "e247dfe0c1047a8aff9b13ab19e59d50916da4e26e4d9a59c99cf2c8442f5223",
+        "training": {
+          "method": "multi-teacher on-policy distillation",
+          "student_initialization": "Linear Expert Fusion",
+          "updates": 50,
+          "teacher_routing": "Frozen Reasoning and Agentic experts, routed by domain, not logit averaged.",
+          "objective": "Sampled reverse-KL k1 policy-gradient; task rewards used for monitoring only.",
+          "independent_run": true
+        },
+        "world_success_reported_percent": 77.51,
+        "metric_correction": {
+          "source": "team-provided correction",
+          "metric": "ScienceWorld development success rate",
+          "note": "Success rate updated by the team; other metrics unchanged."
+        }
+      },
+      {
+        "id": "opd-fusion-step200-dev-20261021",
+        "label": "Multi-Teacher OPD (Longer Budget)",
+        "ske_accuracy": 0.7042079207920792,
+        "world_success": 0.7477728285077951,
+        "world_raw_score": 58.87305122494432,
+        "ske_text_tokens_mean": 3319.9158415841584,
+        "sources": [
+          "eval/runs/opd-fusion-step200-dev-20261021/comparison.json"
+        ],
+        "ske_data_sha256": {
+          "sciknoweval_l3_mcq_validation": "cbefe5c40eb9dd6968f70bd5bc9503a53ba2513cbc91acded09423e1a3738a44"
+        },
+        "ske_sample_ids_sha256": "e247dfe0c1047a8aff9b13ab19e59d50916da4e26e4d9a59c99cf2c8442f5223",
+        "training": {
+          "method": "multi-teacher on-policy distillation",
+          "student_initialization": "Linear Expert Fusion",
+          "updates": 200,
+          "teacher_routing": "Frozen Reasoning and Agentic experts, routed by domain, not logit averaged.",
+          "objective": "Sampled reverse-KL k1 policy-gradient; task rewards used for monitoring only.",
+          "independent_run": true
+        }
+      },
+      {
+        "id": "opd-fusion-base-budget-step509-dev-20261028",
+        "label": "Joint RL Model",
+        "ske_accuracy": 0.6907487623762376,
+        "world_success": 0.7572383073496659,
+        "world_raw_score": 60.20601336302895,
+        "ske_text_tokens_mean": 2368.8319925742576,
+        "sources": [
+          "eval/runs/opd-fusion-base-budget-step509-dev-20261028/comparison.json"
+        ],
+        "ske_data_sha256": {
+          "sciknoweval_l3_mcq_validation": "cbefe5c40eb9dd6968f70bd5bc9503a53ba2513cbc91acded09423e1a3738a44"
+        },
+        "ske_sample_ids_sha256": "e247dfe0c1047a8aff9b13ab19e59d50916da4e26e4d9a59c99cf2c8442f5223"
+      },
+      {
+        "id": "opd-fusion-merge050-mixed509-050-dev-recovery-20261106",
+        "label": "Hierarchical Linear Fusion",
+        "ske_accuracy": 0.7117883663366337,
+        "world_success": 0.767260579064588,
+        "world_raw_score": 60.79175946547884,
+        "ske_text_tokens_mean": 2908.6480507425745,
+        "sources": [
+          "eval/runs/opd-fusion-merge050-mixed509-050-dev-recovery-20261106/comparison.json"
+        ],
+        "ske_data_sha256": {
+          "sciknoweval_l3_mcq_validation": "cbefe5c40eb9dd6968f70bd5bc9503a53ba2513cbc91acded09423e1a3738a44"
+        },
+        "ske_sample_ids_sha256": "e247dfe0c1047a8aff9b13ab19e59d50916da4e26e4d9a59c99cf2c8442f5223"
+      },
+      {
+        "id": "opd-fusion-ties-d020-l100-dev-20261106",
+        "label": "Conflict-Aware Expert Fusion",
+        "ske_accuracy": 0.724009900990099,
+        "world_success": 0.7756124721603563,
+        "world_raw_score": 66.11469933184856,
+        "ske_text_tokens_mean": 3115.4209467821784,
+        "sources": [
+          "eval/runs/opd-fusion-ties-d020-l100-dev-20261106/comparison.json"
+        ],
+        "ske_data_sha256": {
+          "sciknoweval_l3_mcq_validation": "cbefe5c40eb9dd6968f70bd5bc9503a53ba2513cbc91acded09423e1a3738a44"
+        },
+        "ske_sample_ids_sha256": "e247dfe0c1047a8aff9b13ab19e59d50916da4e26e4d9a59c99cf2c8442f5223"
+      },
+      {
+        "id": "opd-fusion-ties020-mixed509-world-recovery-20261107",
+        "label": "Xinghe-X1-4B",
+        "ske_accuracy": 0.7320544554455446,
+        "world_success": 0.7778396436525612,
+        "world_raw_score": 62.28897550111358,
+        "ske_text_tokens_mean": 2662.049969059406,
+        "sources": [
+          "eval/runs/opd-fusion-ties020-mixed509-world-recovery-20261107/comparison.json"
+        ],
+        "ske_data_sha256": {
+          "sciknoweval_l3_mcq_validation": "cbefe5c40eb9dd6968f70bd5bc9503a53ba2513cbc91acded09423e1a3738a44"
+        },
+        "ske_sample_ids_sha256": "e247dfe0c1047a8aff9b13ab19e59d50916da4e26e4d9a59c99cf2c8442f5223"
+      }
+    ],
+    "variant_definitions": {
+      "Linear Expert Fusion": "Equal-weight linear interpolation of the Reasoning and Agentic experts unless alpha is specified.",
+      "Conflict-Aware Expert Fusion": "TIES fusion of the Reasoning and Agentic expert task vectors.",
+      "Joint RL Model": "A model trained jointly on mixed Reasoning and Agentic tasks.",
+      "Hierarchical Linear Fusion": "Equal-weight linear expert fusion followed by equal-weight linear fusion with the joint RL model.",
+      "Xinghe-X1-4B": "Final fusion of the conflict-aware expert fusion model and the joint RL model.",
+      "Multi-Teacher OPD (Base Init.)": "Multi-teacher OPD from the shared base; matched short update budget with Fusion Init.",
+      "Multi-Teacher OPD (Fusion Init.)": "Multi-teacher OPD from equal-weight linear expert fusion; matched short update budget with Base Init.",
+      "Multi-Teacher OPD (Longer Budget)": "An independent, longer-budget multi-teacher OPD run reinitialized from linear expert fusion, not a continuation of the short-budget run."
+    }
+  },
+  "implementation_sha256": {
+    "science_reward.py": "d6c97cf4dc2be735d125f8fbddf93ce4b17952347f1c8c0764bd50d880e6afa9",
+    "run_sciknoweval_grpo_efficiency_ramp_200.sh": "c89ec076e6323ebcaab64c1ab0ba9b86bdc5105acaefd19470984458bdec78a9",
+    "core_algos.py": "d0fd036cff639b6d741efed3fcc6f27fe20a5e66a9efde780e25b439ee7bf3f1"
+  },
+  "algorithm": {
+    "name": "CGE-GRPO",
+    "full_name": "Correctness-Gated Efficiency GRPO",
+    "scope": "Project-specific name for the implemented GRPO variant, not a claim of algorithm-name uniqueness or published novelty.",
+    "implementation_estimator": "grpo_group_relative_length",
+    "base_advantage": "(r_i - mean_g(r)) / (std_g(r) + 1e-6)",
+    "modified_advantage": "A_i_GRPO + indicator(r_i >= 0.90) * beta_t * q_i",
+    "correct_threshold": 0.9,
+    "max_added_advantage": 0.03,
+    "warmup_updates": 10,
+    "ramp_updates": 40,
+    "normalization": "Normalize original verifier scores first; add bounded efficiency bonus afterward; no renormalization.",
+    "rank_scope": "Correct responses to the same question; average ranks for ties; no bonus with fewer than two correct responses or all equal correct-response lengths.",
+    "grpo_reference": "https://arxiv.org/html/2402.03300v3#S4.SS1.SSS2"
+  }
+}

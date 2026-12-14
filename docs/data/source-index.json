@@ -1,0 +1,16 @@
+{
+  "snapshot_date": "2026-12-14",
+  "scope": "Independent Xinghe-X1-4B model project; not platform release validation.",
+  "sources": [
+    {
+      "file": "model-evaluation.json",
+      "url": "https://xinghe-science.github.io/data/evaluation.json",
+      "sha256": "1fbbd191f5d5b0bd55686a6684480bd4997d288c667cae04129a75dc1af60379"
+    },
+    {
+      "file": "model-studies.json",
+      "url": "https://xinghe-science.github.io/data/training-experiments.json",
+      "sha256": "18400df2ba64859f8c112543eda67d67de8639fb638751fe3e3250d48fe5a30f"
+    }
+  ]
+}

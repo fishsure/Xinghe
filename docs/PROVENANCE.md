@@ -46,3 +46,7 @@ The v0.7 structured weight reader, operation validator, supervised editor, spars
 - Paper-reading guidance: adapted from Hugging Face Skills, Apache-2.0 text and NOTICE retained beside the skill.
 - `compute-server.svg`: authored for this public release, replaces a product photograph whose redistribution permission was not recorded.
 - `docs/logo.png`: supplied project branding. The code license does not grant trademark rights or imply institutional endorsement; see ASSET_NOTICE.md. Original unused logo drafts are omitted.
+
+## Documentation visuals (2026-12-14)
+
+The overview, architecture and validation-gate diagrams are project-authored and generated with Python's standard library. UI screenshots render the current `RecordingDemo` component in isolation, with a persistent simulation banner and no training API calls. Model evaluation and fusion/OPD figures are presentation materials from the separate Xinghe-X1-4B model project; they are not public-platform release validation. See [asset provenance](assets/README.md) and [model data snapshots](data/README.md).
